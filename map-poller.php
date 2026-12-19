@@ -48,9 +48,9 @@ else
     ini_set('error_reporting', 0);
 }
 
-// Load the librenms config
+// Load the librenms config (LibreNMS removed config_to_json.php, lnms prints the same JSON)
 chdir($librenms_base);
-$config = json_decode(`./config_to_json.php`, true);
+$config = json_decode(`./lnms config:get --dump`, true);
 
 // Change to directory that map-poller is in.
 chdir(__DIR__);
